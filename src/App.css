@@ -1,0 +1,71 @@
+#root{
+  min-height: 100vh;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1120px, calc(100% - 32px));
+  min-height: 72px;
+  margin: 0 auto;
+  gap: 24px;
+}
+.hero {
+  display: grid;
+  align-items: end;
+  min-height: 520px;
+  margin: 32px 0 56px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(50, 66, 75, 0.9), rgba(21, 50, 67, 0.26)) ,
+    
+    url('https://i.pinimg.com/736x/5a/10/6a/5a106a76dad8dc200b46374021fd9e9f.jpg')
+      center / cover;
+}
+.section
+{
+  padding: 0 0 56px;
+}
+
+.section-heading{
+    margin-bottom: 24px;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.section-heading p:not(.eyebrow) {
+  max-width: 620px;
+  color: rgb(18, 67, 83);
+  line-height: 1.7;
+}
+
+.nav-links a {
+  min-height: 40px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #53616f;
+  font-weight: 700;
+}
+.nav-links a :active,
+.nav-links a :hover{
+  background: #153243;
+  color :  #ffffff;
+
+}
+
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero .eyebrow {
+  color: #ffd7c7;
+} 
+
+
+

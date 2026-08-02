@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+
 function ProductCard({ product, onAddToCart }) {
   return (
     <article className="product-card">

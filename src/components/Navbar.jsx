@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 
+
 function Navbar({ cartCount }) {
   return (
     <header className="site-header">

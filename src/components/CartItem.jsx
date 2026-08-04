@@ -1,4 +1,4 @@
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux"
 
 function CartItem({ item, onIncrease, onDecrease, onRemove }) {
   const cartItems = useSelector((state) => state.cart.cartItems)

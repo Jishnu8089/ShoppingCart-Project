@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
+import { addToCart } from "../features/cart/cartSlice"
+import { useDispatch } from 'react-redux'
 
 
 function ProductCard({ product, onAddToCart }) {
+  const dispatch=useDispatch()
   return (
     <article className="product-card">
       <Link to={`/products/${product.id}`} className="product-image-link">
@@ -20,10 +23,13 @@ function ProductCard({ product, onAddToCart }) {
           <button type="button" onClick={() => onAddToCart(product)}>
             Add to Cart
           </button>
+          <button onClick={() => dispatch(addToCart(product))}>
+          Add to Cart
+          </button>
         </div>
       </div>
     </article>
-  );
+  )
 }
 
-export default ProductCard;
+export default ProductCard

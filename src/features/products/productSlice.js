@@ -13,4 +13,4 @@ const productSlice = createSlice({
   reducers: {},
 });
 
-export default productSlice.reducer;
+export default productSlice.reducer

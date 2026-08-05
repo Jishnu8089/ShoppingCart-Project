@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import CartItem from '../components/CartItem.jsx'
-
+import { useSelector, useDispatch } from "react-redux"
 
 function Cart({ cart , totalItems , totalPrice ,onDecrease , onIncrease , onRemove}) {
    if (cart.length === 0) {
@@ -68,4 +68,4 @@ function Cart({ cart , totalItems , totalPrice ,onDecrease , onIncrease , onRemo
     
 
 
-export default Cart ;
+export default Cart 

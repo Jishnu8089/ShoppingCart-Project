@@ -71,6 +71,34 @@
       "image": "https://i.pinimg.com/736x/14/d0/c5/14d0c58b5114969d1552b3fdffacc05e.jpg",
       "description": " ",
       "featured": false
-    }
+    },
+    {
+     "id" : 9,
+     "name" : "Smart Phones",
+     "price" : 20000,
+     "category" : "personal" ,
+     "image " :
+      "https://i.pinimg.com/736x/55/92/33/559233b022ad1337d00609624e7ba0ef.jpg" ,
+    "description" :
+    " ",
+    "featured" : false
+  },
+  {
+    "id"  : 10 ,
+    "name" : "Boots",
+    "price" : 500,
+    "category" : "wears",
+    "image" :
+      "https://i.pinimg.com/236x/7c/11/89/7c118974a64bc4b4249ac5bd69cafad0.jpg" ,
+    "description" :
+      " ",
+    "featured" : false
+  }
+
+
+
+
+
+
   ]
 }

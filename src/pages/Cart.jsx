@@ -4,7 +4,9 @@ import CartItem from '../components/CartItem.jsx'
 import { useSelector, useDispatch } from "react-redux"
 
 function Cart({ cart , totalItems , totalPrice ,onDecrease , onIncrease , onRemove}) {
-   if (cart.length === 0) {
+  console.log(cart);
+  
+    {
       return (
         <section className="empty-state">
           <h1>Your cart is empty</h1>

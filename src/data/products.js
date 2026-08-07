@@ -98,7 +98,7 @@ export const products = [
     description :
     ' ',
     featured : false,
-  },
+  },  
   {
     id  : 10 ,
     name : 'Boots',

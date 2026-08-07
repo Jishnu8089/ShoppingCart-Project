@@ -1,9 +1,32 @@
 import { Link } from 'react-router-dom'
 import ProductCard from '../components/ProductCard.jsx'
 import { products } from '../data/products.js'
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { fetchProducts } from "../features/products/productThunk";
+import { useSelector } from "react-redux";
+
+import { selectFilteredProducts } from "../features/products/productSelectors";
 
 function Home({ onAddToCart }) {
-  const featuredProducts = products.filter((product) => product.featured)
+const dispatch = useDispatch();
+
+useEffect(() => {
+  dispatch(fetchProducts());
+}, [dispatch]);
+
+
+const filteredProducts = useSelector(selectFilteredProducts);
+
+if (loading) {
+  return <h2>Loading products...</h2>;
+}
+
+if (error) {
+  return <h2>Error: {error}</h2>;
+}
+
+  // const featuredProducts = products.filter((product) => product.featured)
 
   return (
     <>
@@ -27,7 +50,7 @@ function Home({ onAddToCart }) {
           <h2>Popular Products</h2>
         </div>
         <div className="product-grid">
-          {featuredProducts.map((product) => (
+          {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
           ))}
         </div>

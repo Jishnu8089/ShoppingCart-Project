@@ -20,8 +20,8 @@ function Navbar({ cartCount }) {
         </div>
       </nav>
     </header>
-  );
+  )
 }
 
-export default Navbar;
+export default Navbar
 

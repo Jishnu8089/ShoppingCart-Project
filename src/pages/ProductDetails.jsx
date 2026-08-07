@@ -1,43 +1,61 @@
-import { Link, useParams } from 'react-router-dom'
-import { products } from '../data/products.js'
+import { useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 
-function ProductDetails({ onAddToCart }) {
-  const { id } = useParams()
-  const product = products.find((item) => item.id === Number(id))
+import {
+  fetchProductById,
+} from "../features/products/productThunk";
 
-  if (!product) {
-    return (
-      <section className="empty-state">
-        <h1>Product not found</h1>
-        <p>The product you are looking for is not available.</p>
-        <Link to="/products" className="hero-button">
-          Back to Products
-        </Link>
-      </section>
-    )
-  } 
+import {
+  clearSelectedProduct,
+} from "../features/products/productSlice";
+
+function ProductDetails() {
+
+  const { id } = useParams();
+
+  const dispatch = useDispatch();
+
+  const {
+    selectedProduct,
+    loading,
+    error,
+  } = useSelector((state) => state.products);
+
+  useEffect(() => {
+
+    dispatch(fetchProductById(id));
+
+    return () => {
+      dispatch(clearSelectedProduct());
+    };
+
+  }, [dispatch, id]);
+
+  if (loading)
+    return <h2>Loading...</h2>;
+
+  if (error)
+    return <h2>{error}</h2>;
+
+  if (!selectedProduct)
+    return null;
 
   return (
-    <section className="details-page">
-      <div className="details-image">
-        <img src={product.image} alt={product.name} />
-      </div>
+    <div>
 
-      <div className="details-content">
-        <p className="eyebrow">{product.category}</p>
-        <h1>{product.name}</h1>
-        <p className="details-description">{product.description}</p>
-        <p className="details-price">${product.price.toFixed(2)}</p>
-        <div className="details-actions">
-          <button type="button" onClick={() => onAddToCart(product)}>
-            Add to Cart
-          </button>
-          <Link to="/products" className="secondary-button">
-            Back to Products
-          </Link>
-        </div>
-      </div>
-    </section>
+      <img
+        src={selectedProduct.image}
+        alt={selectedProduct.name}
+      />
+
+      <h1>{selectedProduct.name}</h1>
+
+      <p>{selectedProduct.description}</p>
+
+      <h2>${selectedProduct.price}</h2>
+
+    </div>
   );
 }
 

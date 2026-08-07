@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { loadCart } from "../../utils/cartStorage";
 
 
 const calculateTotals = (state) => {
@@ -6,18 +7,21 @@ const calculateTotals = (state) => {
     (sum, item) => sum + item.quantity,
     0
   )
-
+  
   state.totalPrice = state.cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   )
 }
 
-const initialState = {
-  cartItems: [],
-  totalQuantity: 0,
-  totalPrice: 0,
-}
+const savedCart = loadCart();
+
+const initialState =
+  savedCart || {
+    cartItems: [],
+    totalQuantity: 0,
+    totalPrice: 0,
+  };
 
 const cartSlice = createSlice({
   name: "cart",

@@ -88,6 +88,7 @@ export const products = [
        featured : false,
 
   },
+
   {
     id : 9,
     name : 'Smart Phones',
@@ -98,7 +99,7 @@ export const products = [
     description :
     ' ',
     featured : false,
-  },  
+  },
   {
     id  : 10 ,
     name : 'Boots',

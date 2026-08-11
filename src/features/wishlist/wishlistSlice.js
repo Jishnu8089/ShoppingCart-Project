@@ -1,4 +1,8 @@
-import { createSlice ,loadWishlist} from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+
+
+
+import {loadWishlist} from '../../utils/wishlistStorage'
 
 const initialState = {
   wishlistItems: loadWishlist(),
@@ -39,8 +43,8 @@ export const {
 
 export default wishlistSlice.reducer;
 
-store.subscribe(() => {
-  saveWishlist(
-    store.getState().wishlist.wishlistItems
-  );
-});
+// store.subscribe(() => {
+//   saveWishlist(
+//     store.getState().wishlist.wishlistItems
+//   );
+// });
